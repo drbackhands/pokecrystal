@@ -3,6 +3,7 @@
 	const CERULEANTRADESPEECHHOUSE_GRAMPS
 	const CERULEANTRADESPEECHHOUSE_RHYDON
 	const CERULEANTRADESPEECHHOUSE_ZUBAT
+	const CERULEANTRADESPEECHHOUSE_CINDY
 
 CeruleanTradeSpeechHouse_MapScripts:
 	def_scene_scripts
@@ -19,6 +20,14 @@ CeruleanTradeSpeechHouseRhydonScript:
 	opentext
 	writetext CeruleanTradeSpeechHouseRhydonText
 	cry KANGASKHAN
+	waitbutton
+	closetext
+	end
+
+CeruleanTradeSpeechHouseCindyScript:
+	faceplayer
+	opentext
+	trade NPC_TRADE_CINDY
 	waitbutton
 	closetext
 	end
@@ -67,3 +76,4 @@ CeruleanTradeSpeechHouse_MapEvents:
 	object_event  1,  2, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanTradeSpeechHouseGrampsScript, -1
 	object_event  5,  2, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeruleanTradeSpeechHouseRhydonScript, -1
 	object_event  5,  6, SPRITE_ZUBAT, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeruleanTradeSpeechHouseZubatScript, -1
+	object_event  6,  4, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanTradeSpeechHouseCindyScript, -1

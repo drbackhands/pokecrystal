@@ -390,7 +390,7 @@ PrintTradeText:
 	push af
 	call GetTradeMonNames
 	pop af
-	ld bc, 2 * 4
+	ld bc, 2 * NUM_TRADE_DIALOG_SETS
 	ld hl, TradeTexts
 	call AddNTimes
 	ld a, [wTradeDialog]
@@ -410,26 +410,36 @@ TradeTexts:
 	dw NPCTradeIntroText2
 	dw NPCTradeIntroText2
 	dw NPCTradeIntroText3
+	dw NPCTradeIntroTextKanto
+	dw NPCTradeIntroTextJohto
 ; TRADE_DIALOG_CANCEL
 	dw NPCTradeCancelText1
 	dw NPCTradeCancelText2
 	dw NPCTradeCancelText2
 	dw NPCTradeCancelText3
+	dw NPCTradeCancelTextStarter
+	dw NPCTradeCancelTextStarter
 ; TRADE_DIALOG_WRONG
 	dw NPCTradeWrongText1
 	dw NPCTradeWrongText2
 	dw NPCTradeWrongText2
 	dw NPCTradeWrongText3
+	dw NPCTradeWrongTextStarter
+	dw NPCTradeWrongTextStarter
 ; TRADE_DIALOG_COMPLETE
 	dw NPCTradeCompleteText1
 	dw NPCTradeCompleteText2
 	dw NPCTradeCompleteText4
 	dw NPCTradeCompleteText3
+	dw NPCTradeCompleteTextStarter
+	dw NPCTradeCompleteTextStarter
 ; TRADE_DIALOG_AFTER
 	dw NPCTradeAfterText1
 	dw NPCTradeAfterText2
 	dw NPCTradeAfterText4
 	dw NPCTradeAfterText3
+	dw NPCTradeAfterTextStarter
+	dw NPCTradeAfterTextStarter
 
 NPCTradeCableText:
 	text_far _NPCTradeCableText
@@ -515,4 +525,28 @@ NPCTradeCompleteText4:
 
 NPCTradeAfterText4:
 	text_far _NPCTradeAfterText4
+	text_end
+
+NPCTradeIntroTextKanto:
+	text_far _NPCTradeIntroTextKanto
+	text_end
+
+NPCTradeIntroTextJohto:
+	text_far _NPCTradeIntroTextJohto
+	text_end
+
+NPCTradeCancelTextStarter:
+	text_far _NPCTradeCancelTextStarter
+	text_end
+
+NPCTradeWrongTextStarter:
+	text_far _NPCTradeWrongTextStarter
+	text_end
+
+NPCTradeCompleteTextStarter:
+	text_far _NPCTradeCompleteTextStarter
+	text_end
+
+NPCTradeAfterTextStarter:
+	text_far _NPCTradeAfterTextStarter
 	text_end

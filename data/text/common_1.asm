@@ -1545,6 +1545,65 @@ _NPCTradeAfterText4::
 	line "to learn about it."
 	done
 
+_NPCTradeIntroTextKanto::
+	text "Everyone here has"
+	line "#MON from"
+	cont "KANTO. I want a"
+	cont "@"
+	text_ram wStringBuffer1
+	text_start
+	cont "from JOHTO!"
+
+	para "Want to trade it"
+	line "for my"
+	cont "@"
+	text_ram wStringBuffer2
+	text "?"
+	done
+
+_NPCTradeIntroTextJohto::
+	text "Everyone here has"
+	line "#MON from"
+	cont "JOHTO. I want a"
+	cont "@"
+	text_ram wStringBuffer1
+	text_start
+	cont "from KANTO!"
+
+	para "Want to trade it"
+	line "for my"
+	cont "@"
+	text_ram wStringBuffer2
+	text "?"
+	done
+
+_NPCTradeCancelTextStarter::
+	text "You don't want to"
+	line "trade? Aww…"
+	done
+
+_NPCTradeWrongTextStarter::
+	text "Huh? That's not"
+	line "@"
+	text_ram wStringBuffer1
+	text "."
+	done
+
+_NPCTradeCompleteTextStarter::
+	text "@"
+	text_ram wStringBuffer2
+	text " will"
+	line "love traveling"
+	cont "with you!"
+	done
+
+_NPCTradeAfterTextStarter::
+	text "Hi, how's my old"
+	line "@"
+	text_ram wStringBuffer2
+	text " doing?"
+	done
+
 _MomLeavingText1::
 	text "Wow, that's a cute"
 	line "#MON."

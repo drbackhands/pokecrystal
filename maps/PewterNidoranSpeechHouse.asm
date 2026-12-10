@@ -1,11 +1,20 @@
 	object_const_def
 	const PEWTERNIDORANSPEECHHOUSE_SUPER_NERD
 	const PEWTERNIDORANSPEECHHOUSE_NIDORAN_M
+	const PEWTERNIDORANSPEECHHOUSE_NOLAN
 
 PewterNidoranSpeechHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+PewterNidoranSpeechHouseNolanScript:
+	faceplayer
+	opentext
+	trade NPC_TRADE_NOLAN
+	waitbutton
+	closetext
+	end
 
 PewterNidoranSpeechHouseSuperNerdScript:
 	jumptextfaceplayer PewterNidoranSpeechHouseSuperNerdText
@@ -40,3 +49,4 @@ PewterNidoranSpeechHouse_MapEvents:
 	def_object_events
 	object_event  3,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PewterNidoranSpeechHouseSuperNerdScript, -1
 	object_event  4,  5, SPRITE_GROWLITHE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterNidoran, -1
+	object_event  6,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterNidoranSpeechHouseNolanScript, -1

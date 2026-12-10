@@ -1,11 +1,20 @@
 	object_const_def
 	const MAHOGANYREDGYARADOSSPEECHHOUSE_BLACK_BELT
 	const MAHOGANYREDGYARADOSSPEECHHOUSE_TEACHER
+	const MAHOGANYREDGYARADOSSPEECHHOUSE_MINA
 
 MahoganyRedGyaradosSpeechHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+MahoganyRedGyaradosSpeechHouseMinaScript:
+	faceplayer
+	opentext
+	trade NPC_TRADE_MINA
+	waitbutton
+	closetext
+	end
 
 MahoganyRedGyaradosSpeechHouseBlackBeltScript:
 	jumptextfaceplayer MahoganyRedGyaradosSpeechHouseBlackBeltText
@@ -72,3 +81,4 @@ MahoganyRedGyaradosSpeechHouse_MapEvents:
 	def_object_events
 	object_event  2,  3, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyRedGyaradosSpeechHouseBlackBeltScript, -1
 	object_event  6,  5, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MahoganyRedGyaradosSpeechHouseTeacherScript, -1
+	object_event  5,  2, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MahoganyRedGyaradosSpeechHouseMinaScript, -1

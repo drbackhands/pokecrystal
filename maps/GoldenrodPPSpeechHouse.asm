@@ -1,11 +1,20 @@
 	object_const_def
 	const GOLDENRODPPSPEECHHOUSE_FISHER
 	const GOLDENRODPPSPEECHHOUSE_LASS
+	const GOLDENRODPPSPEECHHOUSE_FELIX
 
 GoldenrodPPSpeechHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+GoldenrodPPSpeechHouseFelixScript:
+	faceplayer
+	opentext
+	trade NPC_TRADE_FELIX
+	waitbutton
+	closetext
+	end
 
 GoldenrodPPSpeechHouseFisherScript:
 	jumptextfaceplayer GoldenrodPPSpeechHouseFisherText
@@ -66,3 +75,4 @@ GoldenrodPPSpeechHouse_MapEvents:
 	def_object_events
 	object_event  2,  4, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPPSpeechHouseFisherScript, -1
 	object_event  5,  3, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPPSpeechHouseLassScript, -1
+	object_event  6,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPPSpeechHouseFelixScript, -1
