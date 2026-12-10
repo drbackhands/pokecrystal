@@ -117,6 +117,7 @@ SpecialsPointers::
 	add_special TrainerHouse
 	add_special PhotoStudio
 	add_special InitRoamMons
+	add_special InitRoamBird
 	add_special FadeOutMusic
 	add_special Diploma
 	add_special PrintDiploma
@@ -158,12 +159,14 @@ SpecialsPointers::
 	add_special Function102142
 	add_special CelebiShrineEvent
 	add_special CheckCaughtCelebi
+	add_special CheckEnemyFainted
 	add_special PokeSeer
 	add_special BuenasPassword
 	add_special BuenaPrize
 	add_special GiveDratini
 	add_special SampleKenjiBreakCountdown
 	add_special BeastsCheck
+	add_special BirdsCheck
 	add_special MonCheck
 	add_special SetPlayerPalette
 	add_special UnusedBattleTowerDummySpecial2

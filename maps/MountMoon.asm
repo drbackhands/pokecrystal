@@ -1,5 +1,7 @@
 	object_const_def
 	const MOUNTMOON_RIVAL
+	const MOUNTMOON_HELIX_FOSSIL
+	const MOUNTMOON_DOME_FOSSIL
 
 MountMoon_MapScripts:
 	def_scene_scripts
@@ -14,6 +16,12 @@ MountMoonRivalEncounterScene:
 
 MountMoonNoopScene:
 	end
+
+MountMoonHelixFossil:
+	itemball HELIX_FOSSIL
+
+MountMoonDomeFossil:
+	itemball DOME_FOSSIL
 
 MountMoonRivalBattleScript:
 	turnobject PLAYER, RIGHT
@@ -177,3 +185,5 @@ MountMoon_MapEvents:
 
 	def_object_events
 	object_event  7,  3, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MT_MOON_RIVAL
+	object_event 23,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMoonHelixFossil, EVENT_MOUNT_MOON_HELIX_FOSSIL
+	object_event 23, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMoonDomeFossil, EVENT_MOUNT_MOON_DOME_FOSSIL

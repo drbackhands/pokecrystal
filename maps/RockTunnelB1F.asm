@@ -8,8 +8,10 @@ RockTunnelB1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, RockTunnelB1FYellowSageCallback
+
 RockTunnelB1FYellowSageCallback:
-	checkflag EVENT_HAS_RAIKOU
+	checkevent EVENT_HAS_RAIKOU
 	iffalse .Appear
 	disappear ROCKTUNNELB1F_YELLOW_SAGE
 	endcallback
@@ -17,7 +19,7 @@ RockTunnelB1FYellowSageCallback:
 .Appear:
 	appear ROCKTUNNELB1F_YELLOW_SAGE
 	endcallback
-	
+
 RockTunnelB1FIron:
 	itemball IRON
 
@@ -29,7 +31,7 @@ RockTunnelB1FRevive:
 
 RockTunnelB1FHiddenMaxPotion:
 	hiddenitem MAX_POTION, EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
-	
+
 YellowSageScript:
 	faceplayer
 	opentext
@@ -40,7 +42,7 @@ YellowSageScript:
 	setval RAIKOU
 	special MonCheck
 	iffalse .NoRaikou
-	setflag EVENT_HAS_RAIKOU
+	setevent EVENT_HAS_RAIKOU
 	pause 15
 	writetext YellowSageSurpriseText
 	cry ZAPDOS
@@ -53,9 +55,8 @@ YellowSageScript:
 	pause 30
 	special FadeInFromBlack
 	end
-	
-	
-.NoRaikou
+
+.NoRaikou:
 	closetext
 	end
 	

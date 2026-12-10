@@ -157,6 +157,9 @@ ENDM
 	map_const SEAFOAM_CAVE,                                 5,  4 ;  1
 	map_const ROCK_TUNNEL_CAVE,                             5,  4 ;  2
 	map_const FIERY_CAVE,                                   5,  4 ;  3
+	map_const CERULEAN_CAVE,                               17, 12 ;  4
+	map_const CERULEAN_CAVE_2F,                            17, 11 ;  5
+	map_const CERULEAN_CAVE_B1F,                           17, 11 ;  6
 	endgroup
 
 	newgroup ECRUTEAK                                             ;  4
@@ -274,7 +277,7 @@ ENDM
 	map_const GOLDENROD_DEPT_STORE_ELEVATOR,                2,  2 ; 17
 	map_const GOLDENROD_DEPT_STORE_ROOF,                    8,  4 ; 18
 	map_const GOLDENROD_GAME_CORNER,                       10,  7 ; 19
-	map_const GOLDENROD_POKECENTER_1F,                      5,  4 ; 20
+	map_const GOLDENROD_POKECENTER_1F,                     16, 16 ; 20
 	map_const POKECOM_CENTER_ADMIN_OFFICE_MOBILE,          16, 16 ; 21
 	map_const ILEX_FOREST_AZALEA_GATE,                      5,  4 ; 22
 	map_const ROUTE_34_ILEX_FOREST_GATE,                    5,  4 ; 23
@@ -315,6 +318,8 @@ ENDM
 	map_const PEWTER_POKECENTER_1F,                         5,  4 ;  6
 	map_const PEWTER_POKECENTER_2F_BETA,                    8,  4 ;  7
 	map_const PEWTER_SNOOZE_SPEECH_HOUSE,                   4,  4 ;  8
+	map_const PEWTER_MUSEUM_1F,                            10,  4 ;  9
+	map_const PEWTER_MUSEUM_2F,                             7,  4 ; 10
 	endgroup
 
 	newgroup FAST_SHIP                                            ; 15
@@ -454,6 +459,9 @@ ENDM
 	map_const ROUTE_2_NUGGET_HOUSE,                         4,  4 ; 11
 	map_const ROUTE_2_GATE,                                 5,  4 ; 12
 	map_const VICTORY_ROAD_GATE,                           10,  9 ; 13
+	map_const VIRIDIAN_FOREST,                             19, 26 ; 14
+	map_const VIRIDIAN_FOREST_VIRIDIAN_GATE,                5,  4 ; 15
+	map_const VIRIDIAN_FOREST_PEWTER_GATE,                  5,  4 ; 16
 	endgroup
 
 	newgroup NEW_BARK                                             ; 24

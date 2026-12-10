@@ -487,5 +487,23 @@ INCLUDE "maps/Route10North.asm"
 INCLUDE "maps/SeafoamCave.asm"
 INCLUDE "maps/RockTunnelCave.asm"
 INCLUDE "maps/FieryCave.asm"
+INCLUDE "maps/PewterMuseum1F.asm"
+INCLUDE "maps/PewterMuseum2F.asm"
+
+ENDSECTION
+
+SECTION "Map Scripts 26", ROMX
+
+INCLUDE "maps/ViridianForest.asm"
+INCLUDE "maps/ViridianForestViridianGate.asm"
+INCLUDE "maps/ViridianForestPewterGate.asm"
+
+ENDSECTION
+
+SECTION "Map Scripts 28", ROMX
+
+INCLUDE "maps/CeruleanCave.asm"
+INCLUDE "maps/CeruleanCave2F.asm"
+INCLUDE "maps/CeruleanCaveB1F.asm"
 
 ENDSECTION

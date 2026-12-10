@@ -1,7 +1,13 @@
 	object_const_def
 	const GOLDENRODPOKECENTER1F_NURSE
 	const GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
+	const GOLDENRODPOKECENTER1F_SUPER_NERD
+	const GOLDENRODPOKECENTER1F_TRADE_CORNER_LASS
+	const GOLDENRODPOKECENTER1F_YOUNGSTER
+	const GOLDENRODPOKECENTER1F_TEACHER
+	const GOLDENRODPOKECENTER1F_ROCKER
 	const GOLDENRODPOKECENTER1F_GAMEBOY_KID
+	const GOLDENRODPOKECENTER1F_GRAMPS
 	const GOLDENRODPOKECENTER1F_LASS
 	const GOLDENRODPOKECENTER1F_POKEFAN_F
 
@@ -12,22 +18,25 @@ GoldenrodPokecenter1F_MapScripts:
 	def_callbacks
 
 GoldenrodPokecenter1FNurseScript:
+	setevent EVENT_WELCOMED_TO_POKECOM_CENTER
 	jumpstd PokecenterNurseScript
 
-GoldenrodPokecenter1F_GSBallSceneLeft:
-	checkcode VAR_BADGES
-	if_equal 16, .gsball
-	end
-
-.gsball
+GoldenrodPokecenter1F_GSBallScene:
+	readvar VAR_BADGES
+	ifnotequal NUM_BADGES, .Done
 	checkevent EVENT_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
-	iftrue .cancel
-	playsound SFX_EXIT_BUILDING
-	moveobject GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, 0, 7
+	iftrue .Done
+	readvar VAR_XCOORD
+	ifequal 6, .LeftDoor
+	moveobject GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, 13, 11
+	sjump .Approach
+.LeftDoor:
+	moveobject GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, 12, 11
+.Approach:
 	disappear GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
 	appear GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
 	playmusic MUSIC_SHOW_ME_AROUND
-	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtLeftDoorwayTileMovement
+	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, .ApproachMovement
 	turnobject PLAYER, UP
 	opentext
 	writetext GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText
@@ -38,43 +47,112 @@ GoldenrodPokecenter1F_GSBallSceneLeft:
 	writetext GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText
 	waitbutton
 	closetext
-	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftDoorwayTileMovement
+	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, .ReturnMovement
 	special RestartMapMusic
-	disappear GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
-	playsound SFX_EXIT_BUILDING
-.cancel
-	end
-
-GoldenrodPokecenter1F_GSBallSceneRight:
-	checkcode VAR_BADGES
-	if_equal 16, .gsball
-	end
-
-.gsball
-	checkevent EVENT_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
-	iftrue .cancel
-	playsound SFX_EXIT_BUILDING
-	moveobject GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, 0, 7
+	moveobject GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, 16, 8
 	disappear GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
 	appear GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
-	playmusic MUSIC_SHOW_ME_AROUND
-	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtRightDoorwayTileMovement
-	turnobject PLAYER, UP
+.Done:
+	end
+
+.ApproachMovement:
+	rept 6
+		step LEFT
+	endr
+	rept 3
+		step DOWN
+	endr
+	step_end
+
+.ReturnMovement:
+	rept 3
+		step UP
+	endr
+	rept 6
+		step RIGHT
+	endr
+	step_end
+
+GoldenrodPokecenter1FReceptionistScript:
 	opentext
-	writetext GoldenrodPokeCenter1FLinkReceptionistPleaseAcceptGSBallText
-	waitbutton
-	verbosegiveitem GS_BALL
-	setevent EVENT_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
-	setevent EVENT_CAN_GIVE_GS_BALL_TO_KURT
-	writetext GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText
+	writetext GoldenrodPokecomCenterWelcomeToTradeCornerText
+	promptbutton
+	checkitem EGG_TICKET
+	iftrue .OddEgg
+	writetext GoldenrodPokecomCenterMakingPreparationsText
 	waitbutton
 	closetext
-	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromRightDoorwayTileMovement
-	special RestartMapMusic
-	disappear GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST
-	playsound SFX_EXIT_BUILDING
-.cancel
 	end
+
+.OddEgg:
+	writetext GoldenrodPokecomCenterEggTicketText
+	promptbutton
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, .PartyFull
+	writetext GoldenrodPokecomCenterPleaseWaitAMomentText
+	waitbutton
+	closetext
+	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, .ToReceiver
+	playsound SFX_DEX_FANFARE_20_49
+	waitsfx
+	applymovement GOLDENRODPOKECENTER1F_PCC_TRADE_CORNER_RECEPTIONIST, .FromReceiver
+	opentext
+	writetext GoldenrodPokecomCenterHereIsYourOddEggText
+	promptbutton
+	special GiveOddEgg ; also takes the ticket
+	writetext .ReceivedOddEggText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	waitbutton
+	closetext
+	end
+
+.PartyFull:
+	writetext GoldenrodPokecomCenterYourPartyIsFullText
+	waitbutton
+	closetext
+	end
+
+.ToReceiver:
+	slow_step UP
+	slow_step LEFT
+	slow_step UP
+	step_end
+
+.FromReceiver:
+	slow_step DOWN
+	slow_step RIGHT
+	slow_step DOWN
+	step_end
+
+.ReceivedOddEggText:
+	text "<PLAYER> received"
+	line "ODD EGG!"
+	done
+
+GoldenrodPokecenter1FSuperNerdScript:
+	jumptextfaceplayer GoldenrodPokecomCenterPerson1Text
+
+GoldenrodPokecenter1FTradeCornerLassScript:
+	jumptextfaceplayer GoldenrodPokecomCenterPerson3Text
+
+GoldenrodPokecenter1FYoungsterScript:
+	jumptextfaceplayer GoldenrodPokecomCenterPerson6Text
+
+GoldenrodPokecenter1FTeacherScript:
+	jumptextfaceplayer GoldenrodPokecomCenterPerson7Text
+
+GoldenrodPokecenter1FRockerScript:
+	jumptextfaceplayer GoldenrodPokecomCenterPerson8Text
+
+GoldenrodPokecenter1FGrampsScript:
+	jumptextfaceplayer GoldenrodPokecomCenterPerson12Text
+
+GoldenrodPokecenter1FInfoSign:
+	jumptext GoldenrodPokecomCenterSignText
+
+GoldenrodPokecenter1FNewsMachine:
+	jumptext GoldenrodPokecomCenterNewsMachineNotYetText
 
 GoldenrodPokecenter1FGameboyKidScript:
 	jumptextfaceplayer GoldenrodPokecenter1FGameboyKidText
@@ -116,39 +194,7 @@ GoldenrodPokecenter1FPokefanF:
 	closetext
 	end
 
-GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtLeftDoorwayTileMovement:
-	step UP
-	step RIGHT
-	step RIGHT
-	step RIGHT
-	turn_head DOWN
-	step_end
-
-GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromLeftDoorwayTileMovement:
-	step LEFT
-	step LEFT
-	step LEFT
-	step DOWN
-	step_end
-
-GoldenrodPokeCenter1FLinkReceptionistApproachPlayerAtRightDoorwayTileMovement:
-	step UP
-	step RIGHT
-	step RIGHT
-	step RIGHT
-	step RIGHT
-	turn_head DOWN
-	step_end
-
-GoldenrodPokeCenter1FLinkReceptionistWalkToStairsFromRightDoorwayTileMovement:
-	step LEFT
-	step LEFT
-	step LEFT
-	step LEFT
-	step DOWN
-	step_end
-
-GoldenrodPokecomCenterWelcomeToTradeCornerText: ; unreferenced
+GoldenrodPokecomCenterWelcomeToTradeCornerText:
 	text "Hello! Welcome to"
 	line "#COM CENTER"
 	cont "TRADE CORNER."
@@ -295,7 +341,7 @@ GoldenrodPokecomCenterItsYourNewPartnerText: ; unreferenced
 	line "again."
 	done
 
-GoldenrodPokecomCenterYourPartyIsFullText: ; unreferenced
+GoldenrodPokecomCenterYourPartyIsFullText:
 	text "Uh-oh. Your party"
 	line "is already full."
 
@@ -373,7 +419,7 @@ GoldenrodPokecomCenterTradeCanceledText: ; unreferenced
 	line "cancel the trade."
 	done
 
-GoldenrodPokecomCenterEggTicketText: ; unreferenced
+GoldenrodPokecomCenterEggTicketText:
 	text "Oh!"
 
 	para "I see you have an"
@@ -419,12 +465,12 @@ GoldenrodPokecomCenterOddEggBriefingText: ; unreferenced
 	line "chosen room."
 	done
 
-GoldenrodPokecomCenterPleaseWaitAMomentText: ; unreferenced
+GoldenrodPokecomCenterPleaseWaitAMomentText:
 	text "Please wait a"
 	line "moment."
 	done
 
-GoldenrodPokecomCenterHereIsYourOddEggText: ; unreferenced
+GoldenrodPokecomCenterHereIsYourOddEggText:
 	text "Thank you for"
 	line "waiting."
 
@@ -513,7 +559,7 @@ GoldenrodPokecomCenterCorruptedNewsDataText: ; unreferenced
 	line "the NEWS again."
 	done
 
-GoldenrodPokecomCenterMakingPreparationsText: ; unreferenced
+GoldenrodPokecomCenterMakingPreparationsText:
 	text "We're making"
 	line "preparations."
 
@@ -529,7 +575,7 @@ GoldenrodPokecomCenterSaveBeforeNewsMachineText: ; unreferenced
 	line "MACHINE."
 	done
 
-GoldenrodPokecomCenterPerson1Text: ; unreferenced
+GoldenrodPokecomCenterPerson1Text:
 	text "Whoa, this #MON"
 	line "CENTER is huge."
 
@@ -568,7 +614,7 @@ GoldenrodPokecomCenterPerson2Text: ; unreferenced
 	line "friends!"
 	done
 
-GoldenrodPokecomCenterPerson3Text: ; unreferenced
+GoldenrodPokecomCenterPerson3Text:
 	text "They said you can"
 	line "trade #MON with"
 
@@ -599,7 +645,7 @@ GoldenrodPokecomCenterPerson5Text: ; unreferenced
 	line "name!"
 	done
 
-GoldenrodPokecomCenterPerson6Text: ; unreferenced
+GoldenrodPokecomCenterPerson6Text:
 	text "What is the NEWS"
 	line "MACHINE?"
 
@@ -608,7 +654,7 @@ GoldenrodPokecomCenterPerson6Text: ; unreferenced
 	cont "than the radio?"
 	done
 
-GoldenrodPokecomCenterPerson7Text: ; unreferenced
+GoldenrodPokecomCenterPerson7Text:
 	text "The #COM CENTER"
 	line "will link with all"
 
@@ -622,7 +668,7 @@ GoldenrodPokecomCenterPerson7Text: ; unreferenced
 	line "sorts of people."
 	done
 
-GoldenrodPokecomCenterPerson8Text: ; unreferenced
+GoldenrodPokecomCenterPerson8Text:
 	text "The machines here"
 	line "can't be used yet."
 
@@ -671,7 +717,7 @@ GoldenrodPokecenter1FGameboyKidText:
 	line "afford to lose."
 	done
 
-GoldenrodPokecomCenterPerson12Text: ; unreferenced
+GoldenrodPokecomCenterPerson12Text:
 	text "I came over here"
 	line "when I got word"
 
@@ -730,7 +776,7 @@ GoldenrodPokeCenter1FLinkReceptionistPleaseDoComeAgainText:
 	line "again!"
 	done
 
-GoldenrodPokecomCenterSignText: ; unreferenced
+GoldenrodPokecomCenterSignText:
 	text "#COM CENTER"
 	line "1F INFORMATION"
 
@@ -744,7 +790,7 @@ GoldenrodPokecomCenterSignText: ; unreferenced
 	line "#MON NEWS"
 	done
 
-GoldenrodPokecomCenterNewsMachineNotYetText: ; unreferenced
+GoldenrodPokecomCenterNewsMachineNotYetText:
 	text "It's a #MON"
 	line "NEWS MACHINE!"
 
@@ -804,20 +850,42 @@ GoldenrodPokecenter1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  3,  7, GOLDENROD_CITY, 15
-	warp_event  4,  7, GOLDENROD_CITY, 15
+	warp_event  6, 15, GOLDENROD_CITY, 15
+	warp_event  7, 15, GOLDENROD_CITY, 15
 	warp_event  0,  6, POKECOM_CENTER_ADMIN_OFFICE_MOBILE, 1
-	warp_event  0,  7, POKECENTER_2F, 1
+	warp_event  0, 15, POKECENTER_2F, 1
 
 	def_coord_events
-	coord_event  3,  7, SCENE_GOLDENRODPOKECENTER1F_GS_BALL, GoldenrodPokecenter1F_GSBallSceneLeft
-	coord_event  4,  7, SCENE_GOLDENRODPOKECENTER1F_GS_BALL, GoldenrodPokecenter1F_GSBallSceneRight
+	coord_event  6, 15, SCENE_GOLDENRODPOKECENTER1F_GS_BALL, GoldenrodPokecenter1F_GSBallScene
+	coord_event  7, 15, SCENE_GOLDENRODPOKECENTER1F_GS_BALL, GoldenrodPokecenter1F_GSBallScene
 
 	def_bg_events
+	bg_event  2,  9, BGEVENT_READ, GoldenrodPokecenter1FInfoSign
+	bg_event 24,  5, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 24,  6, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 24,  7, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 24,  9, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 24, 10, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 25, 11, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 26, 11, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 27, 11, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 28, 11, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 29,  5, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 29,  6, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 29,  7, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 29,  8, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 29,  9, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
+	bg_event 29, 10, BGEVENT_READ, GoldenrodPokecenter1FNewsMachine
 
 	def_object_events
-	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
-	object_event 16,  8, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event  6,  1, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGameboyKidScript, -1
-	object_event  1,  4, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1
-	object_event  7,  5, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1
+	object_event  7,  7, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
+	object_event 16,  8, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FReceptionistScript, -1
+	object_event 13,  5, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FSuperNerdScript, -1
+	object_event 18,  9, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FTradeCornerLassScript, -1
+	object_event 23,  8, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FYoungsterScript, -1
+	object_event 30,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FTeacherScript, -1
+	object_event 30,  5, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FRockerScript, -1
+	object_event 11, 12, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGameboyKidScript, -1
+	object_event 19, 14, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FGrampsScript, -1
+	object_event  4, 11, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FLassScript, -1
+	object_event 15, 14, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FPokefanF, -1

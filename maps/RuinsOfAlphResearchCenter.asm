@@ -113,7 +113,15 @@ RuinsOfAlphResearchCenterScientist2Script:
 	ifequal NUM_UNOWN, .GotAllUnown
 	checkevent EVENT_MADE_UNOWN_APPEAR_IN_RUINS
 	iftrue .UnownAppeared
+	special CheckMobileAdapterStatusSpecial
+	iftrue .PokeCom
 	writetext RuinsOfAlphResearchCenterScientist2Text
+	waitbutton
+	closetext
+	end
+
+.PokeCom:
+	writetext RuinsOfAlphResearchCenterUnusedText2
 	waitbutton
 	closetext
 	end
@@ -317,7 +325,7 @@ RuinsOfAlphResearchCenterUnusedText1: ; unreferenced
 	line "studies on that."
 	done
 
-RuinsOfAlphResearchCenterUnusedText2: ; unreferenced
+RuinsOfAlphResearchCenterUnusedText2:
 	text "According to my"
 	line "research…"
 

@@ -335,3 +335,39 @@ INCBIN "data/tilesets/omanyte_word_room_metatiles.bin"
 
 TilesetAerodactylWordRoomMeta::
 INCBIN "data/tilesets/aerodactyl_word_room_metatiles.bin"
+
+
+SECTION "Tileset Data 9", ROMX
+
+TilesetMuseumGFX::
+INCBIN "gfx/tilesets/museum.2bpp.lz"
+
+TilesetMuseumMeta::
+INCBIN "data/tilesets/museum_metatiles.bin"
+
+TilesetMuseumColl::
+INCLUDE "data/tilesets/museum_collision.asm"
+
+
+SECTION "Tileset Data 10", ROMX
+
+TilesetViridianForestGFX::
+INCBIN "gfx/tilesets/viridian_forest.2bpp.lz"
+
+TilesetViridianForestMeta::
+INCBIN "data/tilesets/viridian_forest_metatiles.bin"
+
+TilesetViridianForestColl::
+INCLUDE "data/tilesets/viridian_forest_collision.asm"
+
+
+SECTION "Tileset Data 12", ROMX
+
+TilesetCeruleanCaveGFX::
+INCBIN "gfx/tilesets/cerulean_cave.2bpp.lz"
+
+TilesetCeruleanCaveMeta::
+INCBIN "data/tilesets/cerulean_cave_metatiles.bin"
+
+TilesetCeruleanCaveColl::
+INCLUDE "data/tilesets/cerulean_cave_collision.asm"

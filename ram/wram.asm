@@ -433,7 +433,7 @@ wBattleScriptBufferAddress:: dw
 
 wTurnEnded:: db
 
-	ds 1
+wIsConfusionDamage:: db
 
 wPlayerStats::
 wPlayerAttack::  dw
@@ -3327,7 +3327,7 @@ wPartyMon{d:n}Nickname:: ds MON_NAME_LENGTH
 endr
 wPartyMonNicknamesEnd::
 
-	ds 22
+	ds 1 ; was 22; reclaimed for wRoamMon4-6
 
 wPokedexCaught:: flag_array NUM_POKEMON
 wEndPokedexCaught::
@@ -3380,6 +3380,9 @@ wFishingSwarmFlag:: db
 wRoamMon1:: roam_struct wRoamMon1
 wRoamMon2:: roam_struct wRoamMon2
 wRoamMon3:: roam_struct wRoamMon3
+wRoamMon4:: roam_struct wRoamMon4 ; Articuno
+wRoamMon5:: roam_struct wRoamMon5 ; Zapdos
+wRoamMon6:: roam_struct wRoamMon6 ; Moltres
 
 wRoamMons_CurMapNumber:: db
 wRoamMons_CurMapGroup:: db

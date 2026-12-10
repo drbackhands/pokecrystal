@@ -256,6 +256,9 @@ TilesetPlayersHouseAnim:
 TilesetPokecenterAnim:
 TilesetGateAnim:
 TilesetLabAnim:
+TilesetMuseumAnim:
+TilesetViridianForestAnim:
+TilesetCeruleanCaveAnim:
 TilesetFacilityAnim:
 TilesetMartAnim:
 TilesetMansionAnim:

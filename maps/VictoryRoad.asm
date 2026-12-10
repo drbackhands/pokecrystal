@@ -13,6 +13,17 @@ VictoryRoad_MapScripts:
 	scene_script VictoryRoadNoop2Scene, SCENE_VICTORYROAD_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, VictoryRoadRedSageCallback
+
+VictoryRoadRedSageCallback:
+	checkevent EVENT_HAS_ENTEI
+	iffalse .Appear
+	disappear VICTORYROAD_RED_SAGE
+	endcallback
+
+.Appear:
+	appear VICTORYROAD_RED_SAGE
+	endcallback
 
 VictoryRoadNoop1Scene:
 	end
@@ -120,17 +131,18 @@ RedSageScript:
 	faceplayer
 	opentext
 	writetext RedSageText
+	cry ENTEI
 	pause 15
 	promptbutton
 	setval ENTEI
 	special MonCheck
 	iffalse .NoEntei
-	cry ENTEI
-	pause 30
+	setevent EVENT_HAS_ENTEI
+	pause 15
 	writetext RedSageSurpriseText
-	pause 20
-	promptbutton
 	cry MOLTRES
+	pause 15
+	promptbutton
 	closetext
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
@@ -138,9 +150,10 @@ RedSageScript:
 	pause 30
 	special FadeInFromBlack
 	end
-	
-.NoEntei
+
+.NoEntei:
 	closetext
+	end
 
 VictoryRoadRivalBattleApproachMovement1:
 	step LEFT
@@ -302,4 +315,4 @@ VictoryRoad_MapEvents:
 	object_event 18, 29, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullRestore, EVENT_VICTORY_ROAD_FULL_RESTORE
 	object_event 15, 48, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadFullHeal, EVENT_VICTORY_ROAD_FULL_HEAL
 	object_event  7, 38, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VictoryRoadHPUp, EVENT_VICTORY_ROAD_HP_UP
-	object_event 11, 28, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RedSageScript, EVENT_RED_SAGE
+	object_event 11, 28, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RedSageScript, EVENT_RED_SAGE_OUTSIDE

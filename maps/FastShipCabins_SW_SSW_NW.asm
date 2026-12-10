@@ -47,7 +47,8 @@ TrainerGuitaristClyde:
 
 .Script:
 	endifjustbattled
-	special CheckMobileAdapterStatusSpecial
+	setval BATTLETOWERACTION_CHECK_EXPLANATION_READ
+	special BattleTowerAction
 	iftrue .mobile
 	opentext
 	writetext GuitaristClydeAfterBattleText

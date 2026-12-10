@@ -494,10 +494,12 @@ ShinyOddish:
 	disappear ILEXFOREST_ODDISH
 .NotBeaten:
 	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iftrue .Caught
 	opentext
 	writetext OddishFledText
 	closetext
-	setscene 0 ; Not sure if needed
+.Caught:
 	end
 
 MovementData_Farfetchd_Pos1_Pos2:

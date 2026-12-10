@@ -50,7 +50,11 @@ FindNest:
 	ld hl, KantoGrassWildMons
 	call .FindGrass
 	ld hl, KantoWaterWildMons
-	jp .FindWater
+	call .FindWater
+	call .RoamMon4
+	call .RoamMon5
+	call .RoamMon6
+	ret
 
 .FindGrass:
 	ld a, [hl]
@@ -166,6 +170,54 @@ FindNest:
 	ld a, [wRoamMon2MapGroup]
 	ld b, a
 	ld a, [wRoamMon2MapNumber]
+	ld c, a
+	call .AppendNest
+	ret nc
+	ld [de], a
+	inc de
+	ret
+
+.RoamMon4:
+	ld a, [wRoamMon4Species]
+	ld b, a
+	ld a, [wNamedObjectIndex]
+	cp b
+	ret nz
+	ld a, [wRoamMon4MapGroup]
+	ld b, a
+	ld a, [wRoamMon4MapNumber]
+	ld c, a
+	call .AppendNest
+	ret nc
+	ld [de], a
+	inc de
+	ret
+
+.RoamMon5:
+	ld a, [wRoamMon5Species]
+	ld b, a
+	ld a, [wNamedObjectIndex]
+	cp b
+	ret nz
+	ld a, [wRoamMon5MapGroup]
+	ld b, a
+	ld a, [wRoamMon5MapNumber]
+	ld c, a
+	call .AppendNest
+	ret nc
+	ld [de], a
+	inc de
+	ret
+
+.RoamMon6:
+	ld a, [wRoamMon6Species]
+	ld b, a
+	ld a, [wNamedObjectIndex]
+	cp b
+	ret nz
+	ld a, [wRoamMon6MapGroup]
+	ld b, a
+	ld a, [wRoamMon6MapNumber]
 	ld c, a
 	call .AppendNest
 	ret nc
@@ -313,14 +365,13 @@ ChooseWildEncounter:
 	inc b
 ; Store the level
 .ok
-; BUG: ChooseWildEncounter doesn't really validate the wild Pokemon species (see docs/bugs_and_glitches.md)
 	ld a, b
 	ld [wCurPartyLevel], a
 	ld b, [hl]
+	ld a, b
 	call ValidateTempWildMonSpecies
 	jr c, .nowildbattle
 
-	ld a, b
 	cp UNOWN
 	jr nz, .done
 
@@ -491,7 +542,7 @@ LookUpWildmonsForMapDE:
 	ret
 
 InitRoamMons:
-; initialize wRoamMon structs
+; initialize wRoamMon structs (legendary beasts)
 
 ; species
 	ld a, RAIKOU
@@ -523,6 +574,53 @@ InitRoamMons:
 
 	ret
 
+InitRoamBird:
+; Initialize a legendary bird as a Kanto roamer from wScriptVar.
+; HP 0 = uninitialized (full HP on first encounter), like InitRoamMons.
+; Shiny DVs are applied on first encounter in InitEnemyMon.
+	ld a, [wScriptVar]
+	cp ARTICUNO
+	jr z, .Articuno
+	cp ZAPDOS
+	jr z, .Zapdos
+	cp MOLTRES
+	jr z, .Moltres
+	ret
+
+.Articuno:
+	ld hl, wRoamMon4Species
+	ld b, GROUP_ROUTE_21
+	ld c, MAP_ROUTE_21
+	jr .Init
+
+.Zapdos:
+	ld hl, wRoamMon5Species
+	ld b, GROUP_ROUTE_10_NORTH
+	ld c, MAP_ROUTE_10_NORTH
+	jr .Init
+
+.Moltres:
+	ld hl, wRoamMon6Species
+	ld b, GROUP_ROUTE_22
+	ld c, MAP_ROUTE_22
+
+.Init:
+	ld a, [wScriptVar]
+	ld [hli], a ; Species
+	ld a, 70
+	ld [hli], a ; Level
+	ld a, b
+	ld [hli], a ; MapGroup
+	ld a, c
+	ld [hli], a ; MapNumber
+	xor a
+	ld [hli], a ; HP (generate on first encounter)
+	ld a, ATKDEFDV_SHINY
+	ld [hli], a
+	ld a, SPDSPCDV_SHINY
+	ld [hl], a
+	ret
+
 CheckEncounterRoamMon:
 	push hl
 ; Don't trigger an encounter if we're on water.
@@ -530,15 +628,35 @@ CheckEncounterRoamMon:
 	jr z, .DontEncounterRoamMon
 ; Load the current map group and number to de
 	call CopyCurrMapDE
-; Randomly select a beast.
+; Beasts roam Johto; birds roam Kanto.
+	push de
+	farcall RegionCheck
+	ld a, e
+	pop de
+	and a
+	jr nz, .CheckBirds
+
+; Randomly select a beast (slots 1-3).
 	call Random
 	cp 100 ; 25/64 chance
 	jr nc, .DontEncounterRoamMon
 	and %00000011 ; Of that, a 3/4 chance.  Running total: 75/256, or around 29.3%.
 	jr z, .DontEncounterRoamMon
-	dec a ; 1/3 chance that it's Entei, 1/3 chance that it's Raikou
-; Compare its current location with yours
+	dec a ; index 0-2
 	ld hl, wRoamMon1MapGroup
+	jr .CompareSlot
+
+.CheckBirds:
+; Randomly select a bird (slots 4-6).
+	call Random
+	cp 100
+	jr nc, .DontEncounterRoamMon
+	and %00000011
+	jr z, .DontEncounterRoamMon
+	dec a ; index 0-2
+	ld hl, wRoamMon4MapGroup
+
+.CompareSlot:
 	ld c, a
 	ld b, 0
 	ld a, 7 ; length of the roam_struct
@@ -550,11 +668,13 @@ CheckEncounterRoamMon:
 	ld a, e
 	cp [hl]
 	jr nz, .DontEncounterRoamMon
-; We've decided to take on a beast, so stage its information for battle.
+; Stage its information for battle.
 	dec hl
 	dec hl
 	dec hl
 	ld a, [hli]
+	and a
+	jr z, .DontEncounterRoamMon
 	ld [wTempWildMonSpecies], a
 	ld a, [hl]
 	ld [wCurPartyLevel], a
@@ -599,7 +719,7 @@ UpdateRoamMons:
 .SkipEntei:
 	ld a, [wRoamMon3MapGroup]
 	cp GROUP_N_A
-	jr z, .Finished
+	jr z, .SkipSuicune
 	ld b, a
 	ld a, [wRoamMon3MapNumber]
 	ld c, a
@@ -609,11 +729,56 @@ UpdateRoamMons:
 	ld a, c
 	ld [wRoamMon3MapNumber], a
 
+.SkipSuicune:
+	ld a, [wRoamMon4MapGroup]
+	cp GROUP_N_A
+	jr z, .SkipArticuno
+	ld b, a
+	ld a, [wRoamMon4MapNumber]
+	ld c, a
+	call .UpdateKanto
+	ld a, b
+	ld [wRoamMon4MapGroup], a
+	ld a, c
+	ld [wRoamMon4MapNumber], a
+
+.SkipArticuno:
+	ld a, [wRoamMon5MapGroup]
+	cp GROUP_N_A
+	jr z, .SkipZapdos
+	ld b, a
+	ld a, [wRoamMon5MapNumber]
+	ld c, a
+	call .UpdateKanto
+	ld a, b
+	ld [wRoamMon5MapGroup], a
+	ld a, c
+	ld [wRoamMon5MapNumber], a
+
+.SkipZapdos:
+	ld a, [wRoamMon6MapGroup]
+	cp GROUP_N_A
+	jr z, .Finished
+	ld b, a
+	ld a, [wRoamMon6MapNumber]
+	ld c, a
+	call .UpdateKanto
+	ld a, b
+	ld [wRoamMon6MapGroup], a
+	ld a, c
+	ld [wRoamMon6MapNumber], a
+
 .Finished:
 	jp _BackUpMapIndices
 
 .Update:
 	ld hl, RoamMaps
+	jr .UpdateFromHL
+
+.UpdateKanto:
+	ld hl, KantoRoamMaps
+
+.UpdateFromHL:
 .loop
 ; Are we at the end of the table?
 	ld a, [hl]
@@ -645,7 +810,7 @@ UpdateRoamMons:
 ; Choose which map to warp to.
 	call Random
 	and %00011111 ; 1/8n chance it moves to a completely random map, where n is the number of roaming connections from the current map.
-	jr z, JumpRoamMon
+	jr z, .JumpFromUpdate
 	and %11
 	cp [hl]
 	jr nc, .update_loop ; invalid index, try again
@@ -668,6 +833,17 @@ UpdateRoamMons:
 	ld b, a
 	ld c, [hl]
 	ret
+
+.JumpFromUpdate:
+; de points into the active roam table (RoamMaps then KantoRoamMaps).
+	ld a, d
+	cp HIGH(KantoRoamMaps)
+	jr c, JumpRoamMon
+	jr nz, JumpRoamBird
+	ld a, e
+	cp LOW(KantoRoamMaps)
+	jr c, JumpRoamMon
+	jr JumpRoamBird
 
 JumpRoamMons:
 	ld a, [wRoamMon1MapGroup]
@@ -692,23 +868,59 @@ JumpRoamMons:
 .SkipEntei:
 	ld a, [wRoamMon3MapGroup]
 	cp GROUP_N_A
-	jr z, .Finished
+	jr z, .SkipSuicune
 	call JumpRoamMon
 	ld a, b
 	ld [wRoamMon3MapGroup], a
 	ld a, c
 	ld [wRoamMon3MapNumber], a
 
+.SkipSuicune:
+	ld a, [wRoamMon4MapGroup]
+	cp GROUP_N_A
+	jr z, .SkipArticuno
+	call JumpRoamBird
+	ld a, b
+	ld [wRoamMon4MapGroup], a
+	ld a, c
+	ld [wRoamMon4MapNumber], a
+
+.SkipArticuno:
+	ld a, [wRoamMon5MapGroup]
+	cp GROUP_N_A
+	jr z, .SkipZapdos
+	call JumpRoamBird
+	ld a, b
+	ld [wRoamMon5MapGroup], a
+	ld a, c
+	ld [wRoamMon5MapNumber], a
+
+.SkipZapdos:
+	ld a, [wRoamMon6MapGroup]
+	cp GROUP_N_A
+	jr z, .Finished
+	call JumpRoamBird
+	ld a, b
+	ld [wRoamMon6MapGroup], a
+	ld a, c
+	ld [wRoamMon6MapNumber], a
+
 .Finished:
 	jp _BackUpMapIndices
 
 JumpRoamMon:
-.loop
 	ld hl, RoamMaps
+	jr JumpRoamMonFromTable
+
+JumpRoamBird:
+	ld hl, KantoRoamMaps
+; fallthrough
+
+JumpRoamMonFromTable:
+; Both roam tables are NUM_ROAMMON_MAPS (16) entries.
+.loop
+	push hl
 .innerloop1
-	; 0-15 are all valid indexes into RoamMaps,
-	; so this retry loop is unnecessary
-	; since NUM_ROAMMON_MAPS happens to be 16
 	call Random
 	maskbits NUM_ROAMMON_MAPS
 	cp NUM_ROAMMON_MAPS
@@ -731,14 +943,19 @@ JumpRoamMon:
 	inc hl
 	ld a, [wMapNumber]
 	cp [hl]
-	jr z, .loop
+	jr z, .retry
 	dec hl
 ; Return the map group and number in bc.
 .done
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
+	pop hl ; discard table base
 	ret
+
+.retry
+	pop hl
+	jr .loop
 
 _BackUpMapIndices:
 	ld a, [wRoamMons_CurMapNumber]
@@ -781,12 +998,12 @@ RandomUnseenWildMon:
 	jr nc, .done
 
 .GetGrassmon:
-	push hl
-	ld bc, 5 + 4 * 2 ; Location of the level of the 5th wild Pokemon in that map
-	add hl, bc
 	ld a, [wTimeOfDay]
 	ld bc, NUM_GRASSMON * 2
 	call AddNTimes
+	push hl
+	ld bc, 5 + 4 * 2 ; Location of the level of the 5th wild Pokemon in that map
+	add hl, bc
 .randloop1
 	call Random
 	and %11

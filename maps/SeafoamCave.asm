@@ -1,39 +1,87 @@
 	object_const_def
+	const SEAFOAM_CAVE_BLUE_SAGE
 	const SEAFOAM_CAVE_ARTICUNO
-	
+
 SeafoamCave_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
-	
+	callback MAPCALLBACK_OBJECTS, SeafoamCaveBlueSageCallback
+
+SeafoamCaveBlueSageCallback:
+	checkevent EVENT_FOUGHT_ARTICUNO
+	iffalse .NoAppear
+	checkflag ENGINE_BATTLED_BLUE_SAGE
+	iftrue .NoAppear
+	readvar VAR_WEEKDAY
+	ifequal MONDAY, .Appear
+.NoAppear:
+	disappear SEAFOAM_CAVE_BLUE_SAGE
+	endcallback
+
+.Appear:
+	appear SEAFOAM_CAVE_BLUE_SAGE
+	endcallback
+
+BlueSageBattle:
+	faceplayer
+	opentext
+	writetext BlueSageSeenText
+	waitbutton
+	closetext
+	winlosstext BlueSageWinText, BlueSageLossText
+	loadtrainer BLUE_SAGE, BLUE_SAGE1
+	startbattle
+	reloadmapafterbattle
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear SEAFOAM_CAVE_BLUE_SAGE
+	pause 30
+	setflag ENGINE_BATTLED_BLUE_SAGE
+	special FadeInFromBlack
+	end
+
 ShinyArticuno:
 	opentext
 	writetext ArticunoCryText
+	pause 15
 	cry ARTICUNO
-	pause 50
 	closetext
-	loadwildmon ARTICUNO, 50, NEVERMELTICE
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
-	startbattle
-	ifequal LOSE, .NotBeaten
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
 	disappear SEAFOAM_CAVE_ARTICUNO
-.NotBeaten:
-	reloadmapafterbattle
+	playsound SFX_FLY
+	waitsfx
+	setval ARTICUNO
+	special InitRoamBird
+	pause 15
+	special FadeInFromBlack
 	opentext
 	writetext ArticunoFledText
 	closetext
-	setscene 0 ; Not sure if needed
 	end
-	
+
+BlueSageSeenText:
+	text "..."
+	done
+
+BlueSageWinText:
+	text "...!"
+	done
+
+BlueSageLossText:
+	text "..."
+	done
+
 ArticunoCryText:
 	text "ARTICUNO: Koooo!"
 	done
-	
+
 ArticunoFledText:
 	text "ARTICUNO flew away"
 	line "..."
 	done
-	
+
 SeafoamCave_MapEvents:
 	db 0, 0 ; filler
 
@@ -45,4 +93,5 @@ SeafoamCave_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  2, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShinyArticuno, EVENT_SHINY_ARTICUNO
+	object_event  5,  2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueSageBattle, EVENT_BLUE_SAGE
+	object_event  4,  2, SPRITE_ARTICUNO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShinyArticuno, EVENT_SHINY_ARTICUNO

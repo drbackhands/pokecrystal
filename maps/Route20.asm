@@ -9,9 +9,20 @@ Route20_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, Route20ClearRocksCallback
+	callback MAPCALLBACK_OBJECTS, Route20BlueSageCallback
 
 Route20ClearRocksCallback:
 	setevent EVENT_CINNABAR_ROCKS_CLEARED
+	endcallback
+
+Route20BlueSageCallback:
+	checkevent EVENT_HAS_SUICUNE
+	iffalse .Appear
+	disappear ROUTE20_BLUE_SAGE
+	endcallback
+
+.Appear:
+	appear ROUTE20_BLUE_SAGE
 	endcallback
 
 TrainerSwimmerfNicole:
@@ -51,17 +62,18 @@ BlueSageScript:
 	faceplayer
 	opentext
 	writetext BlueSageText
+	cry SUICUNE
 	pause 15
 	promptbutton
 	setval SUICUNE
 	special MonCheck
 	iffalse .NoSuicune
-	cry SUICUNE
-	pause 30
+	setevent EVENT_HAS_SUICUNE
+	pause 15
 	writetext BlueSageSurpriseText
-	pause 20
+	cry ARTICUNO
+	pause 15
 	promptbutton
-	cry SUICUNE
 	closetext
 	special FadeOutToBlack
 	special ReloadSpritesNoPalettes
@@ -69,13 +81,10 @@ BlueSageScript:
 	pause 30
 	special FadeInFromBlack
 	end
-	
-	
-	
-.NoSuicune
-	closetext
-	
 
+.NoSuicune:
+	closetext
+	end
 
 CinnabarGymSign:
 	jumptext CinnabarGymSignText
@@ -165,4 +174,4 @@ Route20_MapEvents:
 	object_event 52,  8, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1
 	object_event 45, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfLori, -1
 	object_event 12, 13, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermCameron, -1
-	object_event 30,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueSageScript, EVENT_BLUE_SAGE
+	object_event 30,  6, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BlueSageScript, EVENT_BLUE_SAGE_OUTSIDE

@@ -226,6 +226,34 @@ KantoGrassWildMons:
 	db 4, NOCTOWL
 	end_grass_wildmons
 
+	def_grass_wildmons VIRIDIAN_FOREST
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 3, CATERPIE
+	db 3, WEEDLE
+	db 5, METAPOD
+	db 5, KAKUNA
+	db 4, PIDGEY
+	db 6, PIKACHU
+	db 6, PIKACHU
+	; day
+	db 3, CATERPIE
+	db 3, WEEDLE
+	db 5, METAPOD
+	db 5, KAKUNA
+	db 4, PIDGEY
+	db 6, PIKACHU
+	db 6, PIKACHU
+	; nite
+	db 3, HOOTHOOT
+	db 3, SPINARAK
+	db 4, CATERPIE
+	db 4, WEEDLE
+	db 5, HOOTHOOT
+	db 6, PIKACHU
+	db 6, PIKACHU
+	end_grass_wildmons
+
 	def_grass_wildmons ROUTE_3
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
@@ -840,6 +868,118 @@ KantoGrassWildMons:
 	db 42, GOLBAT
 	db 42, GOLBAT
 	db 42, GOLBAT
+	end_grass_wildmons
+
+	def_grass_wildmons SAFARI_ZONE_BETA
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 10, MAREEP
+	db 10, MAREEP
+	db 15, VULPIX
+	db 15, FLAAFFY
+	db 15, FLAAFFY
+	db 10, MANKEY
+	db 15, MANKEY
+	; day
+	db 10, MAREEP
+	db 10, MAREEP
+	db 15, VULPIX
+	db 15, FLAAFFY
+	db 15, FLAAFFY
+	db 10, MANKEY
+	db 15, MANKEY
+	; nite
+	db 10, MANKEY
+	db 10, MANKEY
+	db 15, PRIMEAPE
+	db 10, VULPIX
+	db 15, VULPIX
+	db 25, GIRAFARIG
+	db 25, GIRAFARIG
+	end_grass_wildmons
+
+	def_grass_wildmons CERULEAN_CAVE
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 65, CROBAT
+	db 65, PARASECT
+	db 66, PRIMEAPE
+	db 67, WIGGLYTUFF
+	db 68, MACHAMP
+	db 67, ELECTRODE
+	db 70, DITTO
+	; day
+	db 65, CROBAT
+	db 65, PARASECT
+	db 66, PRIMEAPE
+	db 67, WIGGLYTUFF
+	db 68, MACHAMP
+	db 67, ELECTRODE
+	db 70, DITTO
+	; nite
+	db 65, CROBAT
+	db 65, PARASECT
+	db 66, PRIMEAPE
+	db 67, WIGGLYTUFF
+	db 68, MACHAMP
+	db 67, ELECTRODE
+	db 70, DITTO
+	end_grass_wildmons
+
+	def_grass_wildmons CERULEAN_CAVE_2F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 67, CROBAT
+	db 67, PARASECT
+	db 68, MACHAMP
+	db 69, MAGNETON
+	db 70, ALAKAZAM
+	db 69, ELECTRODE
+	db 72, DITTO
+	; day
+	db 67, CROBAT
+	db 67, PARASECT
+	db 68, MACHAMP
+	db 69, MAGNETON
+	db 70, ALAKAZAM
+	db 69, ELECTRODE
+	db 72, DITTO
+	; nite
+	db 67, CROBAT
+	db 67, PARASECT
+	db 68, MACHAMP
+	db 69, MAGNETON
+	db 70, GENGAR
+	db 69, ELECTRODE
+	db 72, DITTO
+	end_grass_wildmons
+
+	def_grass_wildmons CERULEAN_CAVE_B1F
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	db 69, PARASECT
+	db 69, MAGNETON
+	db 70, MACHAMP
+	db 71, GOLEM
+	db 72, ALAKAZAM
+	db 71, RAICHU
+	db 74, DITTO
+	; day
+	db 69, PARASECT
+	db 69, MAGNETON
+	db 70, MACHAMP
+	db 71, GOLEM
+	db 72, ALAKAZAM
+	db 71, RAICHU
+	db 74, DITTO
+	; nite
+	db 69, PARASECT
+	db 69, MAGNETON
+	db 70, MACHAMP
+	db 71, GOLEM
+	db 72, GENGAR
+	db 71, RAICHU
+	db 74, DITTO
 	end_grass_wildmons
 
 	db -1 ; end

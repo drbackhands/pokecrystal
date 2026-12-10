@@ -46,10 +46,12 @@ ShinyLarvitar:
 	disappear DARKCAVEBLACKTHORNENTRANCE_LARVITAR
 .NotBeaten:
 	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iftrue .Caught
 	opentext
 	writetext LarvitarFledText
 	closetext
-	setscene 0 ; Not sure if needed
+.Caught:
 	end
 
 DarkCaveBlackthornEntrancePharmacistText1:
@@ -85,7 +87,7 @@ LarvitarCryText:
 	done
 	
 LarvitarFledText:
-	text "LARVITAR borrowed"
+	text "LARVITAR burrowed"
 	line "away..."
 	done
 
@@ -104,4 +106,4 @@ DarkCaveBlackthornEntrance_MapEvents:
 	object_event  7,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DarkCaveBlackthornEntrancePharmacistScript, -1
 	object_event 21, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceRevive, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_REVIVE
 	object_event  7, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveBlackthornEntranceTMSnore, EVENT_DARK_CAVE_BLACKTHORN_ENTRANCE_TM_SNORE
-	object_event 13,  5, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ShinyLarvitar, EVENT_SHINY_LARVITAR
+	object_event 13,  5, SPRITE_LARVITAR, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ShinyLarvitar, EVENT_SHINY_LARVITAR

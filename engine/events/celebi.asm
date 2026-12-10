@@ -312,3 +312,19 @@ CheckCaughtCelebi:
 
 .done
 	ret
+
+CheckEnemyFainted:
+; Return TRUE in wScriptVar if the enemy's HP is 0 (KO'd, not fled).
+	ld a, [wEnemyMonHP]
+	ld b, a
+	ld a, [wEnemyMonHP + 1]
+	or b
+	jr nz, .alive
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
+
+.alive
+	xor a ; FALSE
+	ld [wScriptVar], a
+	ret

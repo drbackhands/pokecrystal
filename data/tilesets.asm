@@ -50,4 +50,7 @@ Tilesets::
 	tileset TilesetKabutoWordRoom
 	tileset TilesetOmanyteWordRoom
 	tileset TilesetAerodactylWordRoom
+	tileset TilesetMuseum
+	tileset TilesetViridianForest
+	tileset TilesetCeruleanCave
 	assert_table_length NUM_TILESETS + 1

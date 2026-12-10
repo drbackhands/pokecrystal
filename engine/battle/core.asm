@@ -147,9 +147,8 @@ WildFled_EnemyFled_LinkBattleCanceled:
 	call CheckMobileBattleError
 	jr c, .skip_sfx
 
-; BUG: SFX_RUN does not play correctly when a wild Pokémon flees from battle (see docs/bugs_and_glitches.md)
 	ld de, SFX_RUN
-	call PlaySFX
+	call WaitPlaySFX
 
 .skip_sfx
 	call SetPlayerTurn
@@ -158,6 +157,10 @@ WildFled_EnemyFled_LinkBattleCanceled:
 	ret
 
 BattleTurn:
+	ldh a, [hInMenu]
+	push af
+	ld a, 1 ; or "xor a" for the value 0
+	ldh [hInMenu], a
 .loop
 	call Stubbed_Increments5_a89a
 	call CheckContestBattleOver
@@ -227,6 +230,8 @@ BattleTurn:
 	jp .loop
 
 .quit
+	pop af
+	ldh [hInMenu], a
 	ret
 
 Stubbed_Increments5_a89a:
@@ -295,8 +300,20 @@ HandleBetweenTurnEffects:
 	call LoadTilemapToTempTilemap
 	jp HandleEncore
 
+HasAnyoneFainted:
+	call HasPlayerFainted
+	jp nz, HasEnemyFainted
+	ret
+
 CheckFaint_PlayerThenEnemy:
-; BUG: Perish Song and Spikes can leave a Pokemon with 0 HP and not faint (see docs/bugs_and_glitches.md)
+.faint_loop
+	call .Function
+	ret c
+	call HasAnyoneFainted
+	ret nz
+	jr .faint_loop
+
+.Function:
 	call HasPlayerFainted
 	jr nz, .PlayerNotFainted
 	call HandlePlayerMonFaint
@@ -321,7 +338,14 @@ CheckFaint_PlayerThenEnemy:
 	ret
 
 CheckFaint_EnemyThenPlayer:
-; BUG: Perish Song and Spikes can leave a Pokemon with 0 HP and not faint (see docs/bugs_and_glitches.md)
+.faint_loop
+	call .Function
+	ret c
+	call HasAnyoneFainted
+	ret nz
+	jr .faint_loop
+
+.Function:
 	call HasEnemyFainted
 	jr nz, .EnemyNotFainted
 	call HandleEnemyMonFaint
@@ -390,11 +414,20 @@ HandleBerserkGene:
 	call GetPartyLocation
 	xor a
 	ld [hl], a
-; BUG: Berserk Gene's confusion lasts for 256 turns or the previous Pokémon's confusion count (see docs/bugs_and_glitches.md)
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	push af
 	set SUBSTATUS_CONFUSED, [hl]
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerConfuseCount
+	jr z, .set_confuse_count
+	ld hl, wEnemyConfuseCount
+.set_confuse_count
+	call BattleRandom
+	and %11
+	add 2
+	ld [hl], a
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVarAddr
 	push hl
@@ -4192,16 +4225,17 @@ PursuitSwitch:
 	or [hl]
 	jr nz, .done
 
-; BUG: A Pokémon that fainted from Pursuit will have its old status condition when revived (see docs/bugs_and_glitches.md)
 	ld a, $f0
 	ld [wCryTracks], a
 	ld a, [wBattleMonSpecies]
 	call PlayStereoCry
+	ld a, [wCurBattleMon]
+	push af
 	ld a, [wLastPlayerMon]
-	ld c, a
-	ld hl, wBattleParticipantsNotFainted
-	ld b, RESET_FLAG
-	predef SmallFarFlagAction
+	ld [wCurBattleMon], a
+	call UpdateFaintedPlayerMon
+	pop af
+	ld [wCurBattleMon], a
 	call PlayerMonFaintedAnimation
 	ld hl, BattleText_MonFainted
 	jr .done_fainted
@@ -5766,8 +5800,7 @@ CheckPlayerHasUsableMoves:
 	jr .loop
 
 .done
-; BUG: A Disabled but PP Up–enhanced move may not trigger Struggle (see docs/bugs_and_glitches.md)
-	and a
+	and PP_MASK
 	ret nz
 
 .force_struggle
@@ -6005,10 +6038,25 @@ LoadEnemyMon:
 
 ; Force Item1
 ; Used for Ho-Oh, Lugia and Snorlax encounters
+; Also used for forced shiny encounters (e.g. legendary birds)
 	ld a, [wBattleType]
 	cp BATTLETYPE_FORCEITEM
-	ld a, [wBaseItem1]
-	jr z, .UpdateItem
+	jr z, .ForceItem1
+	cp BATTLETYPE_FORCESHINY
+	jr z, .ForceItem1
+
+; Roaming legendary birds keep their held item
+	ld a, [wBattleType]
+	cp BATTLETYPE_ROAMING
+	jr nz, .RandomItem
+	ld a, [wTempEnemyMonSpecies]
+	cp ARTICUNO
+	jr z, .ForceItem1
+	cp ZAPDOS
+	jr z, .ForceItem1
+	cp MOLTRES
+	jr z, .ForceItem1
+.RandomItem:
 
 ; Failing that, it's all up to chance
 ;  Effective chances:
@@ -6028,6 +6076,10 @@ LoadEnemyMon:
 	ld a, [wBaseItem1]
 	jr nc, .UpdateItem
 	ld a, [wBaseItem2]
+	jr .UpdateItem
+
+.ForceItem1:
+	ld a, [wBaseItem1]
 
 .UpdateItem:
 	ld [wEnemyMonItem], a
@@ -6095,6 +6147,14 @@ LoadEnemyMon:
 
 ; If it hasn't, we need to initialize the DVs
 ; (HP is initialized at the end of the battle)
+; Legendary birds always keep forced-shiny DVs
+	ld a, [wTempEnemyMonSpecies]
+	cp ARTICUNO
+	jr z, .ShinyBirdDVs
+	cp ZAPDOS
+	jr z, .ShinyBirdDVs
+	cp MOLTRES
+	jr z, .ShinyBirdDVs
 	call GetRoamMonDVs
 	inc hl
 	call BattleRandom
@@ -6104,6 +6164,16 @@ LoadEnemyMon:
 	ld [hl], a
 	ld b, a
 ; We're done with DVs
+	jr .UpdateDVs
+
+.ShinyBirdDVs:
+	call GetRoamMonDVs
+	ld a, ATKDEFDV_SHINY
+	ld [hli], a
+	ld a, SPDSPCDV_SHINY
+	ld [hl], a
+	ld b, ATKDEFDV_SHINY
+	ld c, SPDSPCDV_SHINY
 	jr .UpdateDVs
 
 .NotRoaming:
@@ -6166,14 +6236,13 @@ LoadEnemyMon:
 	jr nz, .Happiness
 
 ; Get Magikarp's length
-; BUG: Magikarp length limits have a unit conversion error (see docs/bugs_and_glitches.md)
 	ld de, wEnemyMonDVs
 	ld bc, wPlayerID
 	callfar CalcMagikarpLength
 
 ; No reason to keep going if length > 1536 mm (i.e. if HIGH(length) > 6 feet)
 	ld a, [wMagikarpLength]
-	cp HIGH(1536)
+	cp 5
 	jr nz, .CheckMagikarpArea
 
 ; 5% chance of skipping both size checks
@@ -6182,7 +6251,7 @@ LoadEnemyMon:
 	jr c, .CheckMagikarpArea
 ; Try again if length >= 1616 mm (i.e. if LOW(length) >= 4 inches)
 	ld a, [wMagikarpLength + 1]
-	cp LOW(1616)
+	cp 4
 	jr nc, .GenerateDVs
 
 ; 20% chance of skipping this check
@@ -6191,24 +6260,23 @@ LoadEnemyMon:
 	jr c, .CheckMagikarpArea
 ; Try again if length >= 1600 mm (i.e. if LOW(length) >= 3 inches)
 	ld a, [wMagikarpLength + 1]
-	cp LOW(1600)
+	cp 3
 	jr nc, .GenerateDVs
 
 .CheckMagikarpArea:
-; BUG: Magikarp in Lake of Rage are shorter, not longer (see docs/bugs_and_glitches.md)
 	ld a, [wMapGroup]
 	cp GROUP_LAKE_OF_RAGE
-	jr z, .Happiness
+	jr nz, .Happiness
 	ld a, [wMapNumber]
 	cp MAP_LAKE_OF_RAGE
-	jr z, .Happiness
+	jr nz, .Happiness
 ; 40% chance of not flooring
 	call Random
 	cp 39 percent + 1
 	jr c, .Happiness
 ; Try again if length < 1024 mm (i.e. if HIGH(length) < 3 feet)
 	ld a, [wMagikarpLength]
-	cp HIGH(1024)
+	cp 3
 	jr c, .GenerateDVs ; try again
 
 ; Finally done with DVs
@@ -6410,7 +6478,7 @@ LoadEnemyMon:
 	ld bc, NUM_BATTLE_STATS * 2
 	call CopyBytes
 
-; BUG: PRZ and BRN stat reductions don't apply to switched Pokémon (see docs/bugs_and_glitches.md)
+	call ApplyStatusEffectOnEnemyStats
 	ret
 
 CheckSleepingTreeMon:
@@ -6803,10 +6871,11 @@ BadgeStatBoosts:
 	ld hl, wBattleMonAttack
 	ld c, 4
 .CheckBadge:
-; BUG: Glacier Badge may not boost Special Defense depending on the value of Special Attack (see docs/bugs_and_glitches.md)
 	ld a, b
 	srl b
+	push af
 	call c, BoostStat
+	pop af
 	inc hl
 	inc hl
 ; Check every other badge.
@@ -7633,7 +7702,6 @@ SendOutMonText:
 	ld hl, GoMonText
 	jr z, .skip_to_textbox
 
-; BUG: Switching out or switching against a Pokémon with max HP below 4 freezes the game (see docs/bugs_and_glitches.md)
 	; compute enemy health remaining as a percentage
 	xor a
 	ldh [hMultiplicand + 0], a
@@ -7644,16 +7712,22 @@ SendOutMonText:
 	ld a, [hl]
 	ld [wEnemyHPAtTimeOfPlayerSwitch + 1], a
 	ldh [hMultiplicand + 2], a
-	ld a, 25
-	ldh [hMultiplier], a
-	call Multiply
 	ld hl, wEnemyMonMaxHP
 	ld a, [hli]
 	ld b, [hl]
-	srl a
+	ld c, 100
+	and a
+	jr z, .shift_done
+.shift
+	rra
 	rr b
-	srl a
-	rr b
+	srl c
+	and a
+	jr nz, .shift
+.shift_done
+	ld a, c
+	ldh [hMultiplier], a
+	call Multiply
 	ld a, b
 	ld b, 4
 	ldh [hDivisor], a
@@ -7725,16 +7799,22 @@ WithdrawMonText:
 	ld a, [de]
 	sbc b
 	ldh [hMultiplicand + 1], a
-	ld a, 25
-	ldh [hMultiplier], a
-	call Multiply
 	ld hl, wEnemyMonMaxHP
 	ld a, [hli]
 	ld b, [hl]
-	srl a
+	ld c, 100
+	and a
+	jr z, .shift_done
+.shift
+	rra
 	rr b
-	srl a
-	rr b
+	srl c
+	and a
+	jr nz, .shift
+.shift_done
+	ld a, c
+	ldh [hMultiplier], a
+	call Multiply
 	ld a, b
 	ld b, 4
 	ldh [hDivisor], a
@@ -8612,6 +8692,8 @@ BattleEnd_HandleRoamMons:
 	jr .update_roam_mons
 
 .caught_or_defeated_roam_mon
+	ld a, [wTempEnemyMonSpecies]
+	push af
 	call GetRoamMonHP
 	ld [hl], 0
 	call GetRoamMonMapGroup
@@ -8620,7 +8702,29 @@ BattleEnd_HandleRoamMons:
 	ld [hl], MAP_N_A
 	call GetRoamMonSpecies
 	ld [hl], 0
+	pop af
+; Mark legendary birds as fought when caught or KO'd while roaming.
+	cp ARTICUNO
+	jr z, .fought_articuno
+	cp ZAPDOS
+	jr z, .fought_zapdos
+	cp MOLTRES
+	jr z, .fought_moltres
 	ret
+
+.fought_articuno
+	ld de, EVENT_FOUGHT_ARTICUNO
+	jr .set_bird_fought
+
+.fought_zapdos
+	ld de, EVENT_FOUGHT_ZAPDOS
+	jr .set_bird_fought
+
+.fought_moltres
+	ld de, EVENT_FOUGHT_MOLTRES
+.set_bird_fought
+	ld b, SET_FLAG
+	jp EventFlagAction
 
 .not_roaming
 	call BattleRandom
@@ -8642,7 +8746,19 @@ GetRoamMonMapGroup:
 	cp b
 	ld hl, wRoamMon2MapGroup
 	ret z
+	ld a, [wRoamMon3Species]
+	cp b
 	ld hl, wRoamMon3MapGroup
+	ret z
+	ld a, [wRoamMon4Species]
+	cp b
+	ld hl, wRoamMon4MapGroup
+	ret z
+	ld a, [wRoamMon5Species]
+	cp b
+	ld hl, wRoamMon5MapGroup
+	ret z
+	ld hl, wRoamMon6MapGroup
 	ret
 
 GetRoamMonMapNumber:
@@ -8656,7 +8772,19 @@ GetRoamMonMapNumber:
 	cp b
 	ld hl, wRoamMon2MapNumber
 	ret z
+	ld a, [wRoamMon3Species]
+	cp b
 	ld hl, wRoamMon3MapNumber
+	ret z
+	ld a, [wRoamMon4Species]
+	cp b
+	ld hl, wRoamMon4MapNumber
+	ret z
+	ld a, [wRoamMon5Species]
+	cp b
+	ld hl, wRoamMon5MapNumber
+	ret z
+	ld hl, wRoamMon6MapNumber
 	ret
 
 GetRoamMonHP:
@@ -8671,7 +8799,19 @@ GetRoamMonHP:
 	cp b
 	ld hl, wRoamMon2HP
 	ret z
+	ld a, [wRoamMon3Species]
+	cp b
 	ld hl, wRoamMon3HP
+	ret z
+	ld a, [wRoamMon4Species]
+	cp b
+	ld hl, wRoamMon4HP
+	ret z
+	ld a, [wRoamMon5Species]
+	cp b
+	ld hl, wRoamMon5HP
+	ret z
+	ld hl, wRoamMon6HP
 	ret
 
 GetRoamMonDVs:
@@ -8686,7 +8826,19 @@ GetRoamMonDVs:
 	cp b
 	ld hl, wRoamMon2DVs
 	ret z
+	ld a, [wRoamMon3Species]
+	cp b
 	ld hl, wRoamMon3DVs
+	ret z
+	ld a, [wRoamMon4Species]
+	cp b
+	ld hl, wRoamMon4DVs
+	ret z
+	ld a, [wRoamMon5Species]
+	cp b
+	ld hl, wRoamMon5DVs
+	ret z
+	ld hl, wRoamMon6DVs
 	ret
 
 GetRoamMonSpecies:
@@ -8698,6 +8850,15 @@ GetRoamMonSpecies:
 	cp [hl]
 	ret z
 	ld hl, wRoamMon3Species
+	cp [hl]
+	ret z
+	ld hl, wRoamMon4Species
+	cp [hl]
+	ret z
+	ld hl, wRoamMon5Species
+	cp [hl]
+	ret z
+	ld hl, wRoamMon6Species
 	ret
 
 AddLastLinkBattleToLinkRecord:

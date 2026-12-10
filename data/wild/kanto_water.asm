@@ -170,4 +170,25 @@ KantoWaterWildMons:
 	db 35, TENTACRUEL
 	end_water_wildmons
 
+	def_water_wildmons CERULEAN_CAVE
+	db 6 percent ; encounter rate
+	db 60, SLOWBRO
+	db 63, GOLDUCK
+	db 66, GYARADOS
+	end_water_wildmons
+
+	def_water_wildmons CERULEAN_CAVE_B1F
+	db 6 percent ; encounter rate
+	db 60, SLOWKING
+	db 63, GOLDUCK
+	db 66, GYARADOS
+	end_water_wildmons
+
+	def_water_wildmons SAFARI_ZONE_BETA
+	db 6 percent ; encounter rate
+	db 15, REMORAID
+	db 20, REMORAID
+	db 25, OCTILLERY
+	end_water_wildmons
+
 	db -1 ; end

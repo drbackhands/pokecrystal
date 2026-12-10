@@ -1,7 +1,7 @@
 	object_const_def
 	const ROCK_TUNNEL_CAVE_YELLOW_SAGE
 	const ROCK_TUNNEL_CAVE_ZAPDOS
-	
+
 RockTunnelCave_MapScripts:
 	def_scene_scripts
 
@@ -10,7 +10,7 @@ RockTunnelCave_MapScripts:
 
 RockTunnelCaveYellowSageCallback:
 	checkevent EVENT_FOUGHT_ZAPDOS
-	iftrue .NoAppear
+	iffalse .NoAppear
 	checkflag ENGINE_BATTLED_YELLOW_SAGE
 	iftrue .NoAppear
 	readvar VAR_WEEKDAY
@@ -22,7 +22,7 @@ RockTunnelCaveYellowSageCallback:
 .Appear:
 	appear ROCK_TUNNEL_CAVE_YELLOW_SAGE
 	endcallback
-	
+
 YellowSageBattle:
 	faceplayer
 	opentext
@@ -40,25 +40,27 @@ YellowSageBattle:
 	setflag ENGINE_BATTLED_YELLOW_SAGE
 	special FadeInFromBlack
 	end
-	
+
 ShinyZapdos:
 	opentext
 	writetext ZapdosCryText
 	pause 15
 	cry ZAPDOS
 	closetext
-	setevent EVENT_FOUGHT_ZAPDOS
-	loadwildmon ZAPDOS, 5, MAGNET
-	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
-	startbattle
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
 	disappear ROCK_TUNNEL_CAVE_ZAPDOS
-	reloadmapafterbattle
+	playsound SFX_FLY
+	waitsfx
+	setval ZAPDOS
+	special InitRoamBird
+	pause 15
+	special FadeInFromBlack
 	opentext
 	writetext ZapdosFledText
 	closetext
-	setscene 0 ;
 	end
-	
+
 YellowSageSeenText:
 	text "..."
 	done
@@ -66,20 +68,20 @@ YellowSageSeenText:
 YellowSageWinText:
 	text "...!"
 	done
-	
+
 YellowSageLossText:
 	text "..."
 	done
-	
+
 ZapdosCryText:
 	text "ZAPDOS: Bzzzt!"
 	done
-	
+
 ZapdosFledText:
 	text "ZAPDOS flew away"
 	line "..."
 	done
-	
+
 RockTunnelCave_MapEvents:
 	db 0, 0 ; filler
 
@@ -93,4 +95,4 @@ RockTunnelCave_MapEvents:
 
 	def_object_events
 	object_event 5, 2, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, YellowSageBattle, EVENT_YELLOW_SAGE
-	object_event  4,  2, SPRITE_MOLTRES, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, ShinyZapdos, EVENT_SHINY_ZAPDOS
+	object_event  4,  2, SPRITE_ZAPDOS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, ShinyZapdos, EVENT_SHINY_ZAPDOS

@@ -98,10 +98,12 @@ ShinyDitto:
 	disappear ROUTE15_DITTO
 .NotBeaten:
 	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iftrue .Caught
 	opentext
 	writetext DittoFledText
 	closetext
-	setscene 0 ; Not sure if needed
+.Caught:
 	end
 
 TeacherColetteSeenText:
@@ -248,4 +250,4 @@ Route15_MapEvents:
 	object_event 30, 12, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerTeacherColette, -1
 	object_event 20, 10, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerTeacherHillary, -1
 	object_event 12,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route15PPUp, EVENT_ROUTE_15_PP_UP
-	object_event 14,  8, SPRITE_GRIMER, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShinyDitto, EVENT_SHINY_DITTO	
+	object_event 14,  8, SPRITE_DITTO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShinyDitto, EVENT_SHINY_DITTO	

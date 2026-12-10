@@ -4,6 +4,7 @@
 	const PEWTERCITY_GRAMPS
 	const PEWTERCITY_FRUIT_TREE1
 	const PEWTERCITY_FRUIT_TREE2
+	const PEWTERCITY_OLD_AMBER
 
 PewterCity_MapScripts:
 	def_scene_scripts
@@ -65,6 +66,9 @@ PewterCityFruitTree1:
 
 PewterCityFruitTree2:
 	fruittree FRUITTREE_PEWTER_CITY_2
+
+PewterCityOldAmber:
+	itemball OLD_AMBER
 
 PewterCityCooltrainerFText:
 	text "Have you visited"
@@ -129,12 +133,11 @@ PewterGymSignText:
 	done
 
 PewterMuseumSignText:
-	text "There's a notice"
-	line "here…"
+	text "PEWTER MUSEUM"
+	line "OF SCIENCE"
 
-	para "PEWTER MUSEUM OF"
-	line "SCIENCE is closed"
-	cont "for renovations…"
+	para "FOSSIL LAB: 1F"
+	line "SPACE GALLERY: 2F"
 	done
 
 PewterCityMtMoonGiftShopSignText:
@@ -159,6 +162,9 @@ PewterCity_MapEvents:
 	warp_event 23, 17, PEWTER_MART, 2
 	warp_event 13, 25, PEWTER_POKECENTER_1F, 1
 	warp_event  7, 29, PEWTER_SNOOZE_SPEECH_HOUSE, 1
+	warp_event 13,  7, PEWTER_MUSEUM_1F, 1
+	warp_event 14,  7, PEWTER_MUSEUM_1F, 2
+	warp_event 21,  5, PEWTER_MUSEUM_1F, 3 ; lab side door (east wing)
 
 	def_coord_events
 
@@ -177,3 +183,4 @@ PewterCity_MapEvents:
 	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, -1
 	object_event 32,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree1, -1
 	object_event 30,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree2, -1
+	object_event 20,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, PewterCityOldAmber, EVENT_PEWTER_CITY_OLD_AMBER

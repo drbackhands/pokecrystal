@@ -77,7 +77,8 @@ Route40Lass1Script:
 	jumptextfaceplayer Route40Lass1Text
 
 Route40PokefanMScript:
-	special CheckMobileAdapterStatusSpecial
+	setval BATTLETOWERACTION_CHECK_EXPLANATION_READ
+	special BattleTowerAction
 	iftrue .mobile
 	jumptextfaceplayer Route40PokefanMText
 

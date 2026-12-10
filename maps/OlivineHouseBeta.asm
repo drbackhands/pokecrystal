@@ -29,8 +29,8 @@ OlivineHouseBetaTeacherText:
 	line "got sick, the"
 
 	para "PHARMACIST in"
-	line "ECRUTEAK made some"
-	cont "medicine for me."
+	line "CIANWOOD made me"
+	cont "some medicine."
 	done
 
 OlivineHouseBetaRhydonText:
@@ -52,4 +52,4 @@ OlivineHouseBeta_MapEvents:
 
 	def_object_events
 	object_event  2,  3, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineHouseBetaTeacherScript, -1
-	object_event  6,  4, SPRITE_RHYDON, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineHouseBetaRhydonScript, -1
+	object_event  6,  4, SPRITE_RHYDON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineHouseBetaRhydonScript, -1

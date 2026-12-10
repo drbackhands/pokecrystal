@@ -36,6 +36,15 @@ INCLUDE "gfx/tilesets/port_palette_map.asm"
 TilesetLabPalMap:
 INCLUDE "gfx/tilesets/lab_palette_map.asm"
 
+TilesetMuseumPalMap:
+INCLUDE "gfx/tilesets/museum_palette_map.asm"
+
+TilesetViridianForestPalMap:
+INCLUDE "gfx/tilesets/viridian_forest_palette_map.asm"
+
+TilesetCeruleanCavePalMap:
+INCLUDE "gfx/tilesets/cerulean_cave_palette_map.asm"
+
 TilesetFacilityPalMap:
 INCLUDE "gfx/tilesets/facility_palette_map.asm"
 

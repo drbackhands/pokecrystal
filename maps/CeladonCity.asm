@@ -49,7 +49,7 @@ CeladonCityTeacher2Script:
 	jumptextfaceplayer CeladonCityTeacher2Text
 
 CeladonCityLassScript:
-	jumptextfaceplayer CeladonCityLassText
+	jumptextfaceplayer CeladonCityLassText_Mobile
 
 CeladonCitySign:
 	jumptext CeladonCitySignText
@@ -164,7 +164,7 @@ CeladonCityTeacher2Text:
 	line "a sales clerk."
 	done
 
-CeladonCityLassText_Mobile: ; unreferenced
+CeladonCityLassText_Mobile:
 	text "I love being"
 	line "surrounded by tall"
 	cont "buildings!"
@@ -180,14 +180,6 @@ CeladonCityLassText_Mobile: ; unreferenced
 
 	para "place like that in"
 	line "KANTO…"
-	done
-
-CeladonCityLassText:
-	text "Looking at the"
-	line "ground while I was"
-
-	para "walking made me"
-	line "dizzy."
 	done
 
 CeladonCitySignText:

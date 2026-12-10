@@ -36,4 +36,11 @@ SpriteMons:
 	db GYARADOS
 	db LUGIA
 	db HO_OH
+	db ARTICUNO
+	db ZAPDOS
+	db DITTO
+	db KRABBY
+	db DUNSPARCE
+	db LARVITAR
+	db MEWTWO
 	assert_table_length NUM_POKEMON_SPRITES

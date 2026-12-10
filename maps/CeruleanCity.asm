@@ -5,16 +5,63 @@
 	const CERULEANCITY_COOLTRAINER_F
 	const CERULEANCITY_FISHER
 	const CERULEANCITY_YOUNGSTER
+	const CERULEANCITY_GRAND_SAGE
 
 CeruleanCity_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, CeruleanCityFlypointCallback
+	callback MAPCALLBACK_OBJECTS, CeruleanCityGrandSageCallback
 
 CeruleanCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_CERULEAN
 	endcallback
+
+CeruleanCityGrandSageCallback:
+	checkevent EVENT_HAS_BIRDS
+	iffalse .Appear
+	disappear CERULEANCITY_GRAND_SAGE
+	endcallback
+
+.Appear:
+	appear CERULEANCITY_GRAND_SAGE
+	endcallback
+
+GrandSageScript:
+	faceplayer
+	opentext
+	writetext GrandSageText
+	cry ARTICUNO
+	pause 15
+	promptbutton
+	special BirdsCheck
+	iffalse .NoBirds
+	setevent EVENT_HAS_BIRDS
+	pause 15
+	writetext GrandSageSurpriseText
+	cry MEWTWO
+	pause 15
+	promptbutton
+	closetext
+	special FadeOutToBlack
+	special ReloadSpritesNoPalettes
+	disappear CERULEANCITY_GRAND_SAGE
+	pause 30
+	special FadeInFromBlack
+	end
+
+.NoBirds:
+	closetext
+	end
+
+GrandSageText:
+	text "..."
+	done
+
+GrandSageSurpriseText:
+	text "...!"
+	done
 
 CeruleanCityCooltrainerMScript:
 	faceplayer
@@ -283,6 +330,8 @@ CeruleanCity_MapEvents:
 	warp_event 19, 21, CERULEAN_POKECENTER_1F, 1
 	warp_event 30, 23, CERULEAN_GYM, 1
 	warp_event 25, 29, CERULEAN_MART, 2
+	warp_event  2, 11, CERULEAN_CAVE, 1
+	warp_event  2, 14, NEW_BARK_TOWN, 3 ; DEBUG: water south of the cave
 
 	def_coord_events
 
@@ -304,3 +353,4 @@ CeruleanCity_MapEvents:
 	object_event 21, 24, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeruleanCityCooltrainerFScript, -1
 	object_event 30, 26, SPRITE_FISHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityFisherScript, -1
 	object_event  6, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCityYoungsterScript, -1
+	object_event  2, 12, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GrandSageScript, EVENT_GRAND_SAGE_OUTSIDE

@@ -27,10 +27,12 @@ ShinyDunsparce:
 	disappear DARKCAVEVIOLETENTRANCE_DUNSPARCE
 .NotBeaten:
 	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iftrue .Caught
 	opentext
 	writetext DunsparceFledText
 	closetext
-	setscene 0 ; Not sure if needed
+.Caught:
 	end
 
 DarkCaveVioletEntrancePotion:
@@ -83,4 +85,4 @@ DarkCaveVioletEntrance_MapEvents:
 	object_event 36, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntranceFullHeal, EVENT_DARK_CAVE_VIOLET_ENTRANCE_FULL_HEAL
 	object_event 35,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntranceHyperPotion, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HYPER_POTION
 	object_event 30, 28, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, DarkCaveVioletEntranceDireHit, EVENT_DARK_CAVE_VIOLET_ENTRANCE_DIRE_HIT
-	object_event  5,  6, SPRITE_EKANS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShinyDunsparce, EVENT_SHINY_DUNSPARCE
+	object_event  5,  6, SPRITE_DUNSPARCE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShinyDunsparce, EVENT_SHINY_DUNSPARCE

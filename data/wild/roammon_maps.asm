@@ -33,3 +33,27 @@ RoamMaps:
 	roam_map ROUTE_46, ROUTE_45, ROUTE_29
 	assert_list_length NUM_ROAMMON_MAPS
 	db -1 ; end
+
+; Kanto land routes with grass (no water routes).
+; Max 4 connections per entry (UpdateRoamMons indexes with and %11).
+; Every connected map must also be a start entry.
+KantoRoamMaps:
+	list_start KantoRoamMaps
+	roam_map ROUTE_1, ROUTE_2, ROUTE_21, ROUTE_22
+	roam_map ROUTE_2, ROUTE_1, ROUTE_3
+	roam_map ROUTE_3, ROUTE_2, ROUTE_4
+	roam_map ROUTE_4, ROUTE_3, ROUTE_5, ROUTE_9, ROUTE_10_NORTH
+	roam_map ROUTE_5, ROUTE_4, ROUTE_6, ROUTE_7, ROUTE_8
+	roam_map ROUTE_6, ROUTE_5, ROUTE_11
+	roam_map ROUTE_7, ROUTE_5, ROUTE_8
+	roam_map ROUTE_8, ROUTE_5, ROUTE_7, ROUTE_10_NORTH
+	roam_map ROUTE_9, ROUTE_4, ROUTE_10_NORTH
+	roam_map ROUTE_10_NORTH, ROUTE_4, ROUTE_9, ROUTE_8
+	roam_map ROUTE_11, ROUTE_6, ROUTE_13
+	roam_map ROUTE_13, ROUTE_11, ROUTE_14
+	roam_map ROUTE_14, ROUTE_13, ROUTE_15
+	roam_map ROUTE_15, ROUTE_14
+	roam_map ROUTE_21, ROUTE_1, ROUTE_22
+	roam_map ROUTE_22, ROUTE_1, ROUTE_21
+	assert_list_length NUM_KANTO_ROAMMON_MAPS
+	db -1 ; end

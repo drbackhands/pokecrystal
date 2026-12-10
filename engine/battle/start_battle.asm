@@ -16,23 +16,6 @@ FindFirstAliveMonAndStartBattle:
 	xor a
 	ldh [hMapAnims], a
 	call DelayFrame
-	ld b, PARTY_LENGTH
-	ld hl, wPartyMon1HP
-	ld de, PARTYMON_STRUCT_LENGTH - 1
-
-.loop
-	ld a, [hli]
-	or [hl]
-	jr nz, .okay
-	add hl, de
-	dec b
-	jr nz, .loop
-
-.okay
-	ld de, MON_LEVEL - MON_HP
-	add hl, de
-	ld a, [hl]
-	ld [wBattleMonLevel], a
 	predef DoBattleTransition
 	farcall _LoadBattleFontsHPBar
 	ld a, 1
@@ -85,62 +68,63 @@ PlayBattleMusic:
 	cp NITE_F
 	jp nz, .done
 	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
-	jr .done
+	jp .done
 
 .kantowild
 	ld de, MUSIC_KANTO_WILD_BATTLE
-	jr .done
+	jp .done
 
 .trainermusic
 	ld de, MUSIC_CHAMPION_BATTLE
 	cp CHAMPION
-	jr z, .done
+	jp z, .done
 	cp RED
-	jr z, .done
+	jp z, .done
 
-; BUG: Team Rocket battle music is not used for Executives or Scientists (see docs/bugs_and_glitches.md)
 	ld de, MUSIC_ROCKET_BATTLE
 	cp GRUNTM
-	jr z, .done
+	jp z, .done
 	cp GRUNTF
-	jr z, .done
+	jp z, .done
 	cp EXECUTIVEM
-	jr z, .done
+	jp z, .done
 	cp EXECUTIVEF
-	jr z, .done
-	
+	jp z, .done
+	cp SCIENTIST
+	jp z, .done
+
 	ld de, MUSIC_HOOH_BATTLE
 	cp BLUE_SAGE
-	jr z, .done
+	jp z, .done
 	cp YELLOW_SAGE
-	jr z, .done
+	jp z, .done
 	cp RED_SAGE
-	jr z, .done
+	jp z, .done
 	cp GRAND_SAGE
-	jr z, .done
+	jp z, .done
 
 	ld de, MUSIC_KANTO_GYM_LEADER_BATTLE
 	farcall IsKantoGymLeader
-	jr c, .done
+	jp c, .done
 
 	; IsGymLeader also counts CHAMPION, RED, and the Kanto gym leaders
 	; but they have been taken care of before this
 	ld de, MUSIC_JOHTO_GYM_LEADER_BATTLE
 	farcall IsGymLeader
-	jr c, .done
+	jp c, .done
 
 	ld de, MUSIC_RIVAL_BATTLE
 	ld a, [wOtherTrainerClass]
 	cp RIVAL1
-	jr z, .done
+	jp z, .done
 	cp RIVAL2
 	jr nz, .othertrainer
 
 	ld a, [wOtherTrainerID]
 	cp RIVAL2_2_CHIKORITA ; Rival in Indigo Plateau
-	jr c, .done
+	jp c, .done
 	ld de, MUSIC_CHAMPION_BATTLE
-	jr .done
+	jp .done
 
 .othertrainer
 	ld a, [wLinkMode]

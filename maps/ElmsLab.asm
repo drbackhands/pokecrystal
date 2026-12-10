@@ -179,10 +179,7 @@ CyndaquilPokeBallScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
-	;givepoke CYNDAQUIL, 5, BERRY
-	givepoke ENTEI, 50, BERRY
-	loadmem wPartyMon1DVs+0, $ea
-    loadmem wPartyMon1DVs+1, $aa
+	givepoke CYNDAQUIL, 5, BERRY
 	closetext
 	readvar VAR_FACING
 	ifequal RIGHT, ElmDirectionsScript
@@ -212,10 +209,7 @@ TotodilePokeBallScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
-	;givepoke TOTODILE, 5, BERRY
-	givepoke SUICUNE, 50, BERRY
-	loadmem wPartyMon1DVs+0, $ea
-    loadmem wPartyMon1DVs+1, $aa
+	givepoke TOTODILE, 5, BERRY
 	closetext
 	applymovement PLAYER, AfterTotodileMovement
 	sjump ElmDirectionsScript
@@ -243,10 +237,7 @@ ChikoritaPokeBallScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
-	;givepoke CHIKORITA, 5, BERRY
-	givepoke RAIKOU, 50, BERRY
-	loadmem wPartyMon1DVs+0, $ea
-    loadmem wPartyMon1DVs+1, $aa
+	givepoke CHIKORITA, 5, BERRY
 	closetext
 	applymovement PLAYER, AfterChikoritaMovement
 	sjump ElmDirectionsScript

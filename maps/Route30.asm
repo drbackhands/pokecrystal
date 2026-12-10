@@ -274,10 +274,12 @@ ShinyZubat:
 	disappear ROUTE30_ZUBAT
 .NotBeaten:
 	reloadmapafterbattle
+	special CheckCaughtCelebi
+	iftrue .Caught
 	opentext
 	writetext ZubatFledText
 	closetext
-	setscene 0 ; Not sure if needed
+.Caught:
 	end
 
 Text_UseTackle:
